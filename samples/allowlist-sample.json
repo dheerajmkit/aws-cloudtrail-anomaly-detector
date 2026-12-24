@@ -1,0 +1,13 @@
+{
+  "description": "Known-good patterns for the sample log. carol.nguyen runs scheduled StartInstances from the on-call rotation, and svc-deploy assumes its deploy role as part of automation; neither should raise findings.",
+  "entries": [
+    {
+      "eventName": "StartInstances",
+      "user": "carol.nguyen"
+    },
+    {
+      "eventName": "AssumeRole",
+      "user": "svc-deploy"
+    }
+  ]
+}

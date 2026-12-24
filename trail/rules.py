@@ -17,6 +17,7 @@ separately.
 """
 from datetime import timedelta
 
+from .allowlist import is_allowlisted
 from .baseline import is_off_hours, is_new_region, is_new_source_ip
 
 SENSITIVE_EVENTS = {
@@ -99,8 +100,15 @@ def _burst_windows(failures):
     return bursts, consumed
 
 
-def detect(events, baseline):
-    """Evaluate events against the baseline; return a list of findings."""
+def detect(events, baseline, allowlist=None):
+    """Evaluate events against the baseline; return a list of findings.
+
+    ``allowlist`` is an optional list of entries (see allowlist.py);
+    allowlisted events produce no findings but are still counted in
+    the totals by the caller.
+    """
+    if allowlist:
+        events = [e for e in events if not is_allowlisted(e, allowlist)]
     findings = []
     by_user = {}
     for event in events:
