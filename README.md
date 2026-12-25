@@ -107,6 +107,21 @@ behavior is fully reproducible from the sample data.
 - Findings grouped by severity, highest first
 - Per-user risk scores with severity counts
 
+## Try it
+
+```bash
+python3 run.py samples/events-sample.jsonl        # text report + risk scores
+python3 run.py --json samples/events-sample.jsonl # JSON report
+python3 run.py --allowlist samples/allowlist-sample.json \
+    samples/events-sample.jsonl                   # with known-good patterns
+python3 -m pytest tests/ -v                      # unit tests
+```
+
+See [docs/USAGE.md](docs/USAGE.md) for the input format, rule list,
+and scoring ladder, and
+[examples/triage-playbook.md](examples/triage-playbook.md) for a sample
+triage workflow.
+
 ## Layout
 
 ```
@@ -122,14 +137,12 @@ trail/
 samples/
   events-sample.jsonl   # 54 fictional events across 6 users, Dec 9-10 2026
   allowlist-sample.json # known-good patterns (on-call, automation)
+tests/                  # pytest unit tests
+docs/USAGE.md           # full usage guide
+examples/               # sample triage playbook
 ```
 
 All sample data is fictional: invented usernames, the AWS
 documentation placeholder account ID (`123456789012`), and IPs from
 the documentation ranges `203.0.113.0/24` and `198.51.100.0/24`. No
 real AWS account IDs and no real credentials appear anywhere.
-
-## Roadmap
-
-- **Day 3:** pytest unit tests, usage docs, and a sample triage
-  playbook.
